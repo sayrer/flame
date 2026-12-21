@@ -604,6 +604,10 @@ extern  "C" {
         const III_psy_ratio (*flame_masking_ms)[2]; /* M/S masking for near-mono lock / RDO */
         const III_psy_ratio (*flame_masking_lr)[2]; /* L/R masking for RDO MS vs LR */
         const FLOAT *flame_ms_ener_ratio; /* per-granule side/mid energy ratio */
+        const sample_t *rg_pend_l; /* deferred ReplayGain input overlapped with mdct_sub48 */
+        const sample_t *rg_pend_r;
+        int     rg_pend_n;
+        int     rg_pend_err;
         int     lame_init_params_successful;
         int     lame_encode_frame_init;
         int     iteration_init_init;
@@ -683,6 +687,7 @@ extern  "C" {
 ***********************************************************************/
     void    freegfc(lame_internal_flags * const gfc);
     void    flame_free(lame_internal_flags * gfc);
+    void    flame_parallel_for(lame_internal_flags * gfc, size_t n, void *ctx, void (*fn)(void *, size_t));
     int     flame_pending(const lame_internal_flags * gfc);
     void    free_init_state(lame_internal_flags * const gfc);
     void    free_id3tag(lame_internal_flags * const gfc);
